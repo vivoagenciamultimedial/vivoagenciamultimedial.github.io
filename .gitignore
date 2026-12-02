@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.pages-public/
+*.zip
+public/videos/*.mp4
+work/
+*.blend
+*.blend1
+
+# Production assets are added explicitly from publication-resources.json.
+public/**
