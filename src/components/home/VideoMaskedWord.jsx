@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { wordEffectQuality } from "../../lib/wordEffectQuality.js";
 
 // Original video-filled lettering and projected light, composited in one ordinary
 // canvas. No SVG foreignObject/filter stack (particularly fragile on Safari).
@@ -11,20 +12,23 @@ export default function VideoMaskedWord({ children, className, style, width = 84
   useEffect(() => {
     const canvas = canvasRef.current, ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const make = (w, h, frequent = false) => {
+    const make = (w, h) => {
       const c = document.createElement("canvas"); c.width = w; c.height = h;
-      return [c, c.getContext("2d", { willReadFrequently: frequent })];
+      return [c, c.getContext("2d")];
     };
     const [mask, m] = make(width, 240);
     const [base, b] = make(width, 240);
-    const [low, l] = make(Math.ceil(width / 4), 60, true);
+    const [low, l] = make(Math.ceil(width / 2), 120);
     const [soft, s] = make(low.width, low.height);
     let visible = false, timer = 0, disposed = false, painted = false;
-    let lastScroll = -Infinity, lastTime = -1, lastVideo = null;
+    let lastScroll = -Infinity, lastTime = -1, lastVideo = null, due = 0;
     const page = scrollRef.current;
     const stop = () => { clearTimeout(timer); timer = 0; };
     const schedule = (delay = 0) => {
-      if (!disposed && visible && !document.hidden && !timer && !(reduceMotion && painted)) timer = setTimeout(draw, delay);
+      if (!disposed && visible && !document.hidden && !timer && !(reduceMotion && painted)) {
+        due = performance.now() + delay;
+        timer = setTimeout(draw, delay);
+      }
     };
     function draw() {
       timer = 0;
@@ -32,8 +36,15 @@ export default function VideoMaskedWord({ children, className, style, width = 84
       const remaining = 160 - (performance.now() - lastScroll);
       if (remaining > 0) { schedule(remaining); return; }
       const video = videoRef.current;
-      if (!video || video.readyState < 2 || !video.videoWidth) { schedule(84); return; }
-      if (painted && video === lastVideo && video.currentTime === lastTime) { schedule(84); return; }
+      const quality = wordEffectQuality.current();
+      if (!video || video.readyState < 2 || !video.videoWidth) { schedule(quality.interval); return; }
+      if (painted && video === lastVideo && video.currentTime === lastTime) { schedule(quality.interval); return; }
+      const started = performance.now(), late = started - due;
+      const lowWidth = Math.ceil(width / quality.divisor), lowHeight = Math.ceil(240 / quality.divisor);
+      if (low.width !== lowWidth) {
+        low.width = soft.width = lowWidth;
+        low.height = soft.height = lowHeight;
+      }
       lastVideo = video; lastTime = video.currentTime;
       const scale = Math.max(width / video.videoWidth, 120 / video.videoHeight);
       const vx = (width - video.videoWidth * scale) / 2;
@@ -45,22 +56,19 @@ export default function VideoMaskedWord({ children, className, style, width = 84
       b.drawImage(mask, 0, 0);
       l.clearRect(0, 0, low.width, low.height);
       l.drawImage(base, 0, 0, low.width, low.height);
-      const pixels = l.getImageData(0, 0, low.width, low.height);
-      for (let i = 0; i < pixels.data.length; i += 4) {
-        const light = Math.max(pixels.data[i], pixels.data[i + 1], pixels.data[i + 2]) / 255;
-        pixels.data[i + 3] *= Math.max(0, (light - 0.12) / 0.88) ** 1.25;
-      }
-      l.putImageData(pixels, 0, 0);
+      // Additive light already gives dark pixels little contribution. Avoid
+      // synchronously reading the video back to the CPU to threshold every pixel.
       s.clearRect(0, 0, soft.width, soft.height);
-      // Blur once at quarter resolution, then reuse the result for six light layers.
-      s.filter = "blur(0.5px)"; s.drawImage(low, 0, 0); s.filter = "none";
+      // Pre-blur a small surface once. Closely spaced samples make a continuous
+      // shaft of light rather than six visible copies of the word.
+      s.filter = `blur(${quality.blur}px)`; s.drawImage(low, 0, 0); s.filter = "none";
       ctx.clearRect(0, 0, width, 240);
       ctx.globalCompositeOperation = "lighter";
       ctx.globalAlpha = 0.65; ctx.filter = "blur(7px)";
       ctx.drawImage(low, 0, 0, width, 240); ctx.filter = "none";
-      for (let step = 6; step > 0; step--) {
-        const distance = (step - 0.5) / 6, expansion = 1 + distance * 0.38;
-        ctx.globalAlpha = 0.065 * (40 / 6) * (1 - distance) ** 2;
+      for (let step = quality.layers; step > 0; step--) {
+        const distance = (step - 0.5) / quality.layers, expansion = 1 + distance * 0.38;
+        ctx.globalAlpha = 0.065 * (40 / quality.layers) * (1 - distance) ** 2;
         ctx.drawImage(soft, width / 2 * (1 - expansion), 120 * (1 - expansion), width * expansion, 240 * expansion);
       }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-in";
@@ -75,7 +83,8 @@ export default function VideoMaskedWord({ children, className, style, width = 84
       ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 0.88; ctx.drawImage(base, 0, 0);
       ctx.globalAlpha = 0.16; ctx.fillStyle = "white"; ctx.drawImage(mask, 0, 0); ctx.globalAlpha = 1;
       painted = true;
-      schedule(84);
+      wordEffectQuality.report(performance.now() - started, late);
+      schedule(wordEffectQuality.current().interval);
     }
     const paintMask = () => {
       if (disposed) return;

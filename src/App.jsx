@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import LogoReveal from "./components/intro/LogoReveal.jsx";
 import ScrollHint from "./components/intro/ScrollHint.jsx";
 import SiteShell from "./components/layout/SiteShell.jsx";
@@ -17,6 +17,7 @@ const KEYS_CLOSE = ["ArrowUp", "PageUp"];
 // Raíz de la web: controla la intro del logo y el video de fondo.
 // El video de fondo es UNO solo (vive en el inicio); la intro y las palabras lo replican.
 export default function App() {
+  const reduceMotion = useReducedMotion();
   // Small/touch screens enter directly: no fullscreen SVG/foreignObject mask
   // can cover the content or trap touch scrolling on Safari.
   const [compactEntry, setCompactEntry] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 640px), (pointer: coarse)").matches);
@@ -198,7 +199,11 @@ export default function App() {
       {!compactEntry && <motion.section className="absolute inset-0 z-20 bg-black" style={{ opacity: maskOpacity, pointerEvents: introOpen ? "none" : "auto" }}>
         <LogoReveal enabled={activePage === "home" && !introOpen} smooth={smooth} maskScale={maskScale} videoRef={masterVideoRef} />
         <ScrollHint opacity={hintOpacity} />
-        {!introOpen && <button type="button" onClick={() => { introAnimationRef.current?.stop?.(); setIntroProgress(1); smooth.jump(1); setIntroOpen(true); }} className="absolute bottom-[2vh] left-1/2 z-[60] -translate-x-1/2 rounded border border-white/40 bg-black/60 px-5 py-2 text-xs uppercase tracking-widest text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6a00]">Entrar al sitio</button>}
+        {!introOpen && <button type="button" onClick={() => {
+          if (reduceMotion) {
+            introAnimationRef.current?.stop?.(); setIntroProgress(1); smooth.jump(1); setIntroOpen(true);
+          } else animateIntroTo(1, 1.8);
+        }} className="absolute bottom-[2vh] left-1/2 z-[60] -translate-x-1/2 rounded border border-white/40 bg-black/60 px-5 py-2 text-xs uppercase tracking-widest text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6a00]">Entrar al sitio</button>}
       </motion.section>}
     </main>
   );
