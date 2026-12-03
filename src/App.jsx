@@ -174,7 +174,7 @@ export default function App() {
       </motion.div>
 
       <motion.section className="absolute inset-0 z-20 bg-black" style={{ opacity: maskOpacity, pointerEvents: introOpen ? "none" : "auto" }}>
-        <LogoReveal smooth={smooth} maskScale={maskScale} videoRef={masterVideoRef} />
+        <LogoReveal enabled={activePage === "home" && !introOpen} smooth={smooth} maskScale={maskScale} videoRef={masterVideoRef} />
         <ScrollHint opacity={hintOpacity} />
       </motion.section>
     </main>

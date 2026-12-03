@@ -1,9 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 // Video de fondo del inicio, oscurecido al 50%. Al terminar pasa al siguiente.
-// Es el video MAESTRO de la web: la intro del logo y las palabras con video lo replican
-// a través de `videoRef`, así se descarga y decodifica una sola vez.
-export default function HomeHero({ videoRef, videoSrc, onEnded }) {
+// Se comparte sólo con la intro y se pausa al salir del hero o al ocultar la pestaña.
+export default function HomeHero({ videoRef, videoSrc, onEnded, playing }) {
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const syncPlayback = () => {
+      if (!playing || document.hidden) video.pause();
+      else video.play().catch(() => {});
+    };
+    syncPlayback();
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => { document.removeEventListener("visibilitychange", syncPlayback); video.pause(); };
+  }, [videoRef, videoSrc, playing]);
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">
       <video
@@ -11,7 +21,6 @@ export default function HomeHero({ videoRef, videoSrc, onEnded }) {
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
         src={videoSrc}
-        autoPlay
         muted
         playsInline
         preload="auto"

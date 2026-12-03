@@ -4,12 +4,13 @@ const MAX_PIXEL_RATIO = 1.5;
 
 // Dibuja en un canvas el cuadro actual de un <video> que vive en otro lado.
 // Así toda la web usa UN solo video (una descarga y un decodificador) aunque se vea en
-// varios lugares: la intro del logo y las palabras con video.
+// la intro del logo sin descargar otra copia. Al deshabilitarlo se cancela su bucle.
 // Imita `object-fit: cover`. Sólo dibuja cuando está en pantalla y el video avanzó.
-export default function VideoMirror({ sourceRef, className, style }) {
+export default function VideoMirror({ sourceRef, className, style, enabled = true }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (!enabled) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     let frame;
@@ -52,7 +53,7 @@ export default function VideoMirror({ sourceRef, className, style }) {
 
     frame = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(frame); observer.disconnect(); };
-  }, [sourceRef]);
+  }, [sourceRef, enabled]);
 
   return <canvas ref={canvasRef} className={className} style={{ display: "block", ...style }} aria-hidden="true" />;
 }

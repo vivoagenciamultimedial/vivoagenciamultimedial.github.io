@@ -1,0 +1,7 @@
+{
+  "environment": "In-app browser, local Vite development build, 1280x720; canvas methods instrumented; no CPU throttling or physical secondary computer",
+  "gesture_sequence": "Enter, scroll down one page to the words, then six pairs of down 0.1 / up 0.1 page gestures",
+  "before": {"duration_ms":2706.7,"drawImage":8978,"getImageData":207,"putImageData":207,"canvas_method_ms":2302.8,"frames":70,"frame_p50_ms":36.5,"frame_p95_ms":48.6},
+  "after": {"duration_ms":418.2,"drawImage":0,"getImageData":0,"putImageData":0,"canvas_method_ms":0,"frames":68,"frame_p50_ms":6.1,"frame_p95_ms":6.2,"video_paused_in_words":true,"video_resumed_on_return":true},
+  "interpretation": "Short instrumented samples with different durations. The decisive result is removal of canvas drawing and readback during the same gesture sequence. Frame timings in an automated browser are not a guarantee of real hardware FPS or universal fluency."
+}
