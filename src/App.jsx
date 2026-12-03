@@ -17,6 +17,9 @@ const KEYS_CLOSE = ["ArrowUp", "PageUp"];
 // Raíz de la web: controla la intro del logo y el video de fondo.
 // El video de fondo es UNO solo (vive en el inicio); la intro y las palabras lo replican.
 export default function App() {
+  // Small/touch screens enter directly: no fullscreen SVG/foreignObject mask
+  // can cover the content or trap touch scrolling on Safari.
+  const [compactEntry, setCompactEntry] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 640px), (pointer: coarse)").matches);
   const [introOpen, setIntroOpen] = useState(false);
   const [activePage, setActivePage] = useState("home");
   const [backgroundVideoIndex, setBackgroundVideoIndex] = useState(0);
@@ -48,6 +51,11 @@ export default function App() {
 
   // Click en el logo: vuelve a la pantalla de la intro.
   const goToFrameOne = () => {
+    if (compactEntry) {
+      setActivePage("home");
+      requestAnimationFrame(() => pageRef.current?.scrollTo({ top: 0, behavior: "instant" }));
+      return;
+    }
     const runRevealBack = () => animateIntroTo(0, 0.38);
 
     if (activePage === "home") {
@@ -80,8 +88,16 @@ export default function App() {
     setIntroProgress(0);
   };
 
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 640px), (pointer: coarse)");
+    const update = () => setCompactEntry(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   // La intro se controla con rueda, dedo o teclado en lugar de scrollear la página.
   useEffect(() => {
+    if (compactEntry) return;
     const isAtTop = () => !pageRef.current || pageRef.current.scrollTop <= 2;
 
     // ¿Este gesto le corresponde a la intro? (avanzar mientras está cerrada, o volver estando arriba de todo)
@@ -104,8 +120,8 @@ export default function App() {
     };
 
     // Pantallas táctiles: deslizar hacia arriba abre, hacia abajo (estando arriba) cierra.
-    let lastTouchY = null;
-    const onTouchStart = (e) => { lastTouchY = e.touches[0]?.clientY ?? null; };
+    let lastTouchY = null, startTouchY = null;
+    const onTouchStart = (e) => { startTouchY = lastTouchY = e.touches[0]?.clientY ?? null; };
     const onTouchMove = (e) => {
       const y = e.touches[0]?.clientY;
       if (lastTouchY === null || y === undefined) return;
@@ -115,7 +131,13 @@ export default function App() {
       e.preventDefault();
       scrub(delta * TOUCH_STEP);
     };
-    const onTouchEnd = () => { lastTouchY = null; };
+    const onTouchEnd = () => {
+      if (activePage === "home" && introProgressRef.current > 0 && introProgressRef.current < 1) {
+        const travel = (startTouchY ?? 0) - (lastTouchY ?? 0);
+        animateIntroTo(travel > 40 || introProgressRef.current > 0.2 ? 1 : 0, 0.35);
+      }
+      lastTouchY = startTouchY = null;
+    };
 
     // Teclado: flecha abajo / AvPág / espacio / Enter abren; flecha arriba / RePág cierran.
     const onKeyDown = (e) => {
@@ -147,7 +169,7 @@ export default function App() {
       window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [progress, activePage]);
+  }, [progress, activePage, compactEntry]);
 
   const maskScale = useTransform(smooth, (value) => Math.pow(44, clamp01(value)));
   const maskOpacity = useTransform(smooth, [0, 0.985, 1], [1, 1, 0]);
@@ -159,24 +181,25 @@ export default function App() {
 
   return (
     <main className="vivo-site vivo-full-height relative w-full overflow-hidden bg-black text-white">
-      <motion.div className="absolute inset-0 z-10 bg-black" style={{ opacity: fullSceneOpacity }}>
+      <motion.div className="absolute inset-0 z-10 bg-black" style={{ opacity: compactEntry ? 1 : fullSceneOpacity }}>
         <SiteShell
           refEl={pageRef}
-          canScroll={introOpen}
+          canScroll={compactEntry || introOpen}
           activePage={activePage}
           setActivePage={setActivePage}
           onLogoClick={goToFrameOne}
-          navReady={introOpen}
+          navReady={compactEntry || introOpen}
           videoRef={masterVideoRef}
           videoSrc={videoSrc}
           onVideoEnded={playNextBackgroundVideo}
         />
       </motion.div>
 
-      <motion.section className="absolute inset-0 z-20 bg-black" style={{ opacity: maskOpacity, pointerEvents: introOpen ? "none" : "auto" }}>
+      {!compactEntry && <motion.section className="absolute inset-0 z-20 bg-black" style={{ opacity: maskOpacity, pointerEvents: introOpen ? "none" : "auto" }}>
         <LogoReveal enabled={activePage === "home" && !introOpen} smooth={smooth} maskScale={maskScale} videoRef={masterVideoRef} />
         <ScrollHint opacity={hintOpacity} />
-      </motion.section>
+        {!introOpen && <button type="button" onClick={() => { introAnimationRef.current?.stop?.(); setIntroProgress(1); smooth.jump(1); setIntroOpen(true); }} className="absolute bottom-[2vh] left-1/2 z-[60] -translate-x-1/2 rounded border border-white/40 bg-black/60 px-5 py-2 text-xs uppercase tracking-widest text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6a00]">Entrar al sitio</button>}
+      </motion.section>}
     </main>
   );
 }

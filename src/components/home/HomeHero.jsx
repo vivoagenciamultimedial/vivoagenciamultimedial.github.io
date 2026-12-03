@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 
 // Video de fondo del inicio, oscurecido al 50%. Al terminar pasa al siguiente.
-// Se comparte sólo con la intro y se pausa al salir del hero o al ocultar la pestaña.
+// Se comparte con la intro y las palabras; se pausa al ocultar la pestaña.
 export default function HomeHero({ videoRef, videoSrc, onEnded, playing }) {
   useEffect(() => {
     const video = videoRef.current;

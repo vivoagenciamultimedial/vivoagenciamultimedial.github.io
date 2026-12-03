@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import HomeHero from "../components/home/HomeHero.jsx";
 import HomeIntroText from "../components/home/HomeIntroText.jsx";
-import ScrollWord from "../components/home/ScrollWord.jsx";
+import VideoMaskedWord from "../components/home/VideoMaskedWord.jsx";
 import OrbitTiles from "../components/home/OrbitTiles.jsx";
 import RevealPair from "../components/home/RevealPair.jsx";
 import StackedCards from "../components/home/StackedCards.jsx";
@@ -26,7 +26,6 @@ const bodyText = "text-base leading-snug text-white/90";
 const ctaButton = "vivo-button mx-auto mt-10 block px-12 py-3 text-[0.6875rem] uppercase tracking-[0.16em] text-white";
 
 export default function HomePage({ scrollRef, contactBlockRef, onNav, navReady, videoRef, videoSrc, onVideoEnded }) {
-  const [heroVisible, setHeroVisible] = useState(true);
   const wordsBlockRef = useRef(null);
   const orbitBlockRef = useRef(null);
   const homeScrollY = useMotionValue(0);
@@ -43,7 +42,6 @@ export default function HomePage({ scrollRef, contactBlockRef, onNav, navReady, 
       homeScrollY.set(page.scrollTop);
       const pageTop = page.getBoundingClientRect().top;
       const height = Math.max(page.clientHeight, 1);
-      setHeroVisible(page.scrollTop < height);
       if (wordsBlockRef.current) {
         const block = wordsBlockRef.current.getBoundingClientRect();
         wordsPosition.set((block.top + block.height / 2 - pageTop - height / 2) / height);
@@ -73,7 +71,7 @@ export default function HomePage({ scrollRef, contactBlockRef, onNav, navReady, 
   return (
     <>
       <header className="vivo-full-height sticky top-0 z-0 overflow-hidden">
-        <HomeHero playing={heroVisible} videoRef={videoRef} videoSrc={videoSrc} onEnded={onVideoEnded} />
+        <HomeHero playing={true} videoRef={videoRef} videoSrc={videoSrc} onEnded={onVideoEnded} />
         <HomeIntroText navReady={navReady} homeScrollY={homeScrollY} />
       </header>
 
@@ -84,13 +82,15 @@ export default function HomePage({ scrollRef, contactBlockRef, onNav, navReady, 
             <div ref={wordsBlockRef} className="relative left-1/2 h-[24.375rem] w-screen max-w-[80rem] -translate-x-1/2 overflow-visible text-[clamp(2.125rem,5vw,4.5rem)] font-light uppercase leading-[1.18] tracking-[0.04em] text-white">
               {SCROLL_WORDS.map(({ word, top, reversed }) => (
                 <div key={word} className={`absolute left-1/2 ${top} -translate-x-1/2`}>
-                  <ScrollWord
+                  <VideoMaskedWord
+                    videoRef={videoRef}
+                    scrollRef={scrollRef}
                     className="whitespace-nowrap"
                     style={{ x: reversed ? wordXReversed : wordX }}
                     width={840}
                   >
                     {word}
-                  </ScrollWord>
+                  </VideoMaskedWord>
                 </div>
               ))}
             </div>
