@@ -4,10 +4,10 @@
 export const backgroundVideos = [
   "/videos/web/bg-inicio.mp4",
   "/videos/web/brandboard-animated.mp4",
-  "/videos/web/piloto-final.mp4",
+  "/videos/web/piloto-final.mp4?v=20261203",
 ];
 
-export const manifestoVideo = "/videos/web/manifesto.mp4";
+export const manifestoVideo = "/videos/web/manifesto.mp4?v=20261203";
 
 export const contact = {
   email: "vivomultimedia@gmail.com",
