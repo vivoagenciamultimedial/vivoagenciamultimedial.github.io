@@ -43,7 +43,7 @@ export default function Project3DMedia({ project }) {
       setStatus('error');
     };
     try {
-      const { createModelViewer } = await import('./modelViewer.js');
+      const { createModelViewer } = await import('../../lib/modelViewer.js');
       if (controller.signal.aborted) return;
       runtime.current = createModelViewer({
         container: container.current, url: project.modelSrc, direction: project.modelDirection,

@@ -1,0 +1,66 @@
+/*
+ * Estilos base: Tailwind, tipografías y reset del documento.
+ *
+ * Convención de unidades del proyecto:
+ *   - rem  → tamaños de texto, espaciados, anchos/altos de layout (1rem = 16px por defecto).
+ *   - em   → breakpoints de media queries (respetan el tamaño de fuente del navegador).
+ *   - vw/vh/% → medidas relativas a la pantalla.
+ *   - px   → sólo bordes/outlines finos, sombras y blur, y geometría calculada en JS
+ *            (canvas, SVG, órbita de tiles, desplazamientos ligados al scroll).
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('/fonts/LibreBaskerville-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+body {
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+}
+
+.vivo-site {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Alto de pantalla completo. En celulares 100vh incluye la barra del navegador y
+   tapa el contenido de abajo; 100dvh usa el alto visible real (en escritorio son iguales). */
+.vivo-full-height {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Palabras en cursiva serif ("inside", "dentro", "real"). */
+.vivo-serif {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.04em;
+}

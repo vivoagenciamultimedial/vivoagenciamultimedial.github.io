@@ -1,0 +1,67 @@
+/* Visor 3D del detalle de portfolio (Project3DMedia). Las tarjetas de la grilla no cargan nada de esto. */
+
+.vivo-model-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(20rem, 62vh, 42.5rem);
+  overflow: hidden;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+  background: #050505;
+}
+
+.vivo-model-gif,
+.vivo-model-canvas { width: 100%; height: 100%; }
+
+.vivo-model-gif { display: block; object-fit: contain; }
+.vivo-model-canvas[hidden] { display: none; }
+.vivo-model-canvas canvas { display: block; width: 100%; height: 100%; outline-offset: -5px; }
+
+.vivo-model-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  background: #050505e6;
+  color: #f4f4f5;
+  font-size: .9rem;
+}
+
+.vivo-model-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+}
+
+.vivo-model-toolbar button {
+  border: 1px solid #71717a;
+  border-radius: 0.25rem;
+  padding: 0.75rem 1.125rem;
+  background: #111;
+  color: white;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.vivo-model-toolbar button:hover { border-color: #ff6a00; }
+.vivo-model-toolbar .vivo-model-primary { border-color: #ff6a00; background: #ff6a00; color: #050505; }
+
+.vivo-model-media :is(button, canvas):focus-visible { outline: 2px solid #ff6a00; outline-offset: 4px; }
+.vivo-model-media canvas:focus-visible { outline-offset: -5px; }
+
+.vivo-model-help { flex: 1 1 17.5rem; color: #a1a1aa; font-size: 0.75rem; line-height: 1.7; }
+.vivo-model-error { margin-top: 1rem; border-left: 2px solid #ff6a00; padding: 0.625rem 0.875rem; color: #fed7aa; font-size: 0.875rem; line-height: 1.6; }
+.vivo-model-note { margin-top: 0.75rem; color: #a1a1aa; font-size: 0.75rem; line-height: 1.7; }
+
+/* Mobile (≤ 600px) */
+@media (max-width: 37.5em) {
+  .vivo-model-stage { height: min(58vh, 28.75rem); min-height: 18.75rem; }
+  .vivo-model-toolbar button { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivo-model-media * { scroll-behavior: auto; transition: none; }
+}

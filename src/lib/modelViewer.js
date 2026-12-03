@@ -5,6 +5,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // Imported only after an explicit request to explore a single project.
 export function createModelViewer({ container, url, direction, label, helpId, signal, onProgress, onFailure }) {
+  // Match the source render's AgX colour response for the pistol only.
+  const isPistol = /pistola-futurista/.test(url);
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
@@ -20,8 +22,8 @@ export function createModelViewer({ container, url, direction, label, helpId, si
   container.appendChild(canvas);
   renderer.setClearColor(0x050505, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMapping = isPistol ? THREE.AgXToneMapping : THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = isPistol ? 0.85 : 1.1;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, /ruinas/.test(url) || container.clientWidth < 600 ? 1 : 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
@@ -33,11 +35,11 @@ export function createModelViewer({ container, url, direction, label, helpId, si
   controls.zoomSpeed = 0.75;
   controls.minPolarAngle = 0.04;
   controls.maxPolarAngle = Math.PI - 0.04;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.3));
-  const key = new THREE.DirectionalLight(0xffffff, 2.8);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, isPistol ? 0.7 : 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, isPistol ? 2 : 2.8);
   key.position.set(3, 6, 5);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xc6ddff, 1.3);
+  const fill = new THREE.DirectionalLight(isPistol ? 0xffffff : 0xc6ddff, isPistol ? 0.7 : 1.3);
   fill.position.set(-4, 3, -4);
   scene.add(fill);
 
@@ -225,3 +227,4 @@ export function createModelViewer({ container, url, direction, label, helpId, si
   })();
   return { ready, reset, dispose };
 }
+

@@ -1,0 +1,40 @@
+/* Botón principal de VIVO. El color se elige con una clase modificadora. */
+
+.vivo-button {
+  border: 1px solid rgba(255, 255, 255, .88);
+  outline: 4px solid var(--button-color);
+  background: var(--button-color);
+  color: #fff;
+  min-width: 11.875rem;
+  font-family: Inter, sans-serif;
+  letter-spacing: .25em;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: filter .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.vivo-button:hover {
+  filter: brightness(1.16);
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--button-color) 95%, white 5%),
+    0 0 22px color-mix(in srgb, var(--button-color) 82%, transparent),
+    0 0 48px color-mix(in srgb, var(--button-color) 58%, transparent);
+  transform: translateY(-1px);
+}
+
+.vivo-button:focus-visible {
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--button-color) 95%, white 5%),
+    0 0 22px color-mix(in srgb, var(--button-color) 82%, transparent);
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+.vivo-button-pink { --button-color: #ed008c; }
+.vivo-button-purple { --button-color: #9138e0; }
+.vivo-button-blue { --button-color: #59beec; }
+.vivo-button-orange { --button-color: #ff6a00; }
+
+/* Mobile (≤ 640px) */
+@media (max-width: 40em) {
+  .vivo-button { min-width: 9.375rem; }
+}

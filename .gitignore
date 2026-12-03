@@ -1,11 +1,13 @@
+# Dependencias y builds
 node_modules/
 dist/
 .pages-public/
+
+# Archivos de trabajo
 *.zip
-public/videos/*.mp4
 work/
 *.blend
 *.blend1
 
-# Production assets are added explicitly from publication-resources.json.
+# Recursos de producción: se agregan explícitamente (git add -f) según publication-resources.json.
 public/**
