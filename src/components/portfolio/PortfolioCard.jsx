@@ -40,14 +40,17 @@ export default function PortfolioCard({ id, kind, project, isHovered, isOnActive
       {kind === "threeD" && (
         <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" className="h-full w-full bg-zinc-950 object-contain" />
       )}
-      {kind === "video" && (
+      {kind === "video" && project.thumbnail && (
+        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" width="700" height="570" className={`h-full w-full bg-white ${project.thumbnailFit === "contain" ? "object-contain" : "object-cover"}`} />
+      )}
+      {kind === "video" && !project.thumbnail && (
         <div className={`${textCover} bg-[radial-gradient(circle_at_72%_24%,rgba(255,106,0,.95),transparent_30%),linear-gradient(135deg,#111827,#050505_70%)]`}>
           <span className="text-[0.625rem] uppercase tracking-[0.18em] text-white/60">Motion graphic</span>
           <span className="max-w-[90%] text-xl font-light leading-tight">{project.title}</span>
         </div>
       )}
       {kind === "pdf" && (
-        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" className="h-full w-full object-cover" />
+        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" width="700" height="570" className="h-full w-full bg-white object-cover" />
       )}
       {kind === "website" && (
         <div className={`${textCover} bg-[radial-gradient(circle_at_70%_20%,rgba(255,106,0,.9),transparent_34%),linear-gradient(135deg,#10131d,#050505_70%)]`}>

@@ -47,8 +47,8 @@ export default function PortfolioPage() {
 
   const openProject = (id) => {
     const { kind, project } = resolveProject(id);
-    if (kind === "video") setActiveProjectCase(genericCase(id, { title: project.title, mediaType: "video", mediaSrc: project.src, videos: project.videos }));
-    if (kind === "pdf") setActiveProjectCase(genericCase(id, { title: project.title, mediaType: "pdf", mediaSrc: project.src, thumbnail: project.thumbnail }));
+    if (kind === "video") setActiveProjectCase(genericCase(id, { ...project, mediaType: "video", mediaSrc: project.src }));
+    if (kind === "pdf") setActiveProjectCase(genericCase(id, { ...project, mediaType: "pdf", mediaSrc: project.src }));
     if (kind === "website") setActiveWebsiteCase(project);
     if (kind === "threeD") setActiveProjectCase(getThreeDCase(id));
   };

@@ -26,7 +26,6 @@ export const projectsByCategory = {
     "graphic-lolla",
     "graphic-tu-amor-llega",
     "graphic-campana-esi",
-    "graphic-socialmedia-lla",
   ],
   [THREE_D_CATEGORY]: threeDProjectIds,
   Websites: ["web-minu", "web-coalicion"],
@@ -45,30 +44,35 @@ export const projectsByCategory = {
 
 // Proyectos que se presentan como video (algunos con varias piezas).
 export const videoProjects = {
-  "graphic-socialmedia-lla": { title: "Social Media La Casa de las Alianzas", src: "/videos/socialmedia_normal_lla.mp4", videos: [
-    { title: "Social Media · La Casa de las Alianzas", src: "/videos/socialmedia_normal_lla.mp4" },
-    { title: "Social Media · San Valentín", src: "/videos/socialmedia_sanvalentinb.mp4" },
-  ] },
-  "graphic-campana-esi": { title: "Campaña ESI", src: "/videos/COMP_01_QUIP_LOGO.mp4", videos: [
+  "graphic-campana-esi": { title: "Campaña ESI", src: "/videos/COMP_01_QUIP_LOGO.mp4", thumbnail: "/portfolio/thumbs/campana-esi.webp", videos: [
     { title: "Quip · Logo", src: "/videos/COMP_01_QUIP_LOGO.mp4" },
     { title: "Grilla · Campaña ESI", src: "/videos/COMP_02_GRILLA_CAMPANA_ESI.mp4" },
     { title: "Afiches · Campaña ESI", src: "/videos/COMP_03_AFICHES_CAMPANA_ESI.mp4" },
   ] },
-  "graphic-tu-amor-llega": { title: "Tu Amor Llega", src: "/videos/motion-tu-amor-llega.mp4" },
-  "motion-hotwheels": { title: "Hot Wheels", src: "/videos/motion-hotwheels.mp4" },
-  "motion-xbox-gamepass": { title: "Xbox Game Pass", src: "/videos/motion-xbox-gamepass.mp4" },
-  "motion-ba-massa": { title: "BA Animación 3D", src: "/videos/motion-ba-massa.mp4" },
-  "motion-intro-zoom": { title: "Intro Haciendo Zoom", src: "/videos/motion-intro-zoom.mp4" },
-  "motion-mcdonalds": { title: "McDonald's", src: "/videos/motion-mcdonalds.mp4" },
-  "motion-minuba": { title: "Minuba", src: "/videos/motion-minuba.mp4" },
-  "motion-modulo-0": { title: "Módulo 0", src: "/videos/motion-modulo-0.mp4" },
-  "motion-froot-loops": { title: "Froot Loops", src: "/videos/motion-froot-loops.mp4" },
-  "motion-nike": { title: "Nike", src: "/videos/motion-nike.mp4" },
+  "graphic-tu-amor-llega": { title: "Tu Amor Llega", src: "/videos/motion-tu-amor-llega.mp4", thumbnail: "/portfolio/thumbs/tu-amor-llega.webp", thumbnailFit: "contain" },
+  "motion-hotwheels": { title: "Hot Wheels", src: "/videos/motion-hotwheels.mp4", thumbnail: "/portfolio/thumbs/motion-hotwheels.webp" },
+  "motion-xbox-gamepass": { title: "Xbox Game Pass", src: "/videos/motion-xbox-gamepass.mp4", thumbnail: "/portfolio/thumbs/motion-xbox-gamepass.webp" },
+  "motion-ba-massa": { title: "BA Animación 3D", src: "/videos/motion-ba-massa.mp4", thumbnail: "/portfolio/thumbs/motion-ba-massa.webp" },
+  "motion-intro-zoom": { title: "Intro Haciendo Zoom", src: "/videos/motion-intro-zoom.mp4", thumbnail: "/portfolio/thumbs/motion-intro-zoom.webp" },
+  "motion-mcdonalds": { title: "McDonald's", src: "/videos/motion-mcdonalds.mp4", thumbnail: "/portfolio/thumbs/motion-mcdonalds.webp" },
+  "motion-minuba": { title: "Minuba", src: "/videos/motion-minuba.mp4", thumbnail: "/portfolio/thumbs/motion-minuba.webp" },
+  "motion-modulo-0": { title: "Módulo 0", src: "/videos/motion-modulo-0.mp4", thumbnail: "/portfolio/thumbs/motion-modulo-0.webp" },
+  "motion-froot-loops": { title: "Froot Loops", src: "/videos/motion-froot-loops.mp4", thumbnail: "/portfolio/thumbs/motion-froot-loops.webp" },
+  "motion-nike": { title: "Nike", src: "/videos/motion-nike.mp4", thumbnail: "/portfolio/thumbs/motion-nike.webp" },
 };
 
 // Proyectos que se presentan como PDF.
 export const graphicProjects = {
-  "graphic-lla": { title: "Manual de Comunicación y Diseño LLA", src: "/portfolio-docs/manual-lla.pdf", thumbnail: "/portfolio/thumbs/manual-lla.webp" },
+  "graphic-lla": {
+    title: "La Casa de las Alianzas · Manual y Social Media",
+    src: "/portfolio-docs/manual-lla.pdf",
+    thumbnail: "/portfolio/thumbs/manual-lla.webp",
+    description: "Manual de comunicación y diseño, junto con las piezas animadas de redes sociales de La Casa de las Alianzas.",
+    videos: [
+      { title: "Social Media · La Casa de las Alianzas", src: "/videos/socialmedia_normal_lla.mp4" },
+      { title: "Social Media · San Valentín", src: "/videos/socialmedia_sanvalentinb.mp4" },
+    ],
+  },
   "graphic-cams": { title: "Manual de Marca CAMS", src: "/portfolio-docs/manual-cams.pdf", thumbnail: "/portfolio/thumbs/manual-cams.webp" },
   "graphic-minu": { title: "Manual Social Media MiNU 2026", src: "/portfolio-docs/manual-minu-2026.pdf", thumbnail: "/portfolio/thumbs/manual-minu-2026.webp" },
   "graphic-amorinda": { title: "Rebrand Amorinda 2026", src: "/portfolio-docs/rebrand-amorinda-2026.pdf", thumbnail: "/portfolio/thumbs/rebrand-amorinda-2026.webp" },

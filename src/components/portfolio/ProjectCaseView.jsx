@@ -34,13 +34,13 @@ export default function ProjectCaseView({ project, previous, next, onBack, onNav
           <div className="flex h-full flex-col justify-between">
             <span className="text-xs uppercase tracking-[0.22em] text-white/65">{project.eyebrow}</span>
             <div>
-              <p className="mb-4 text-sm uppercase tracking-[0.2em] text-white/60">{isThreeD ? "Vista 360°" : "Vista del sitio publicado"}</p>
+              <p className="mb-4 text-sm uppercase tracking-[0.2em] text-white/60">{isThreeD ? "Vista 360°" : project.mediaType === "pdf" ? "Manual y piezas del proyecto" : project.mediaType === "video" ? "Piezas en movimiento" : "Vista del sitio publicado"}</p>
               <h1 className="max-w-3xl text-[clamp(2.625rem,6vw,5.75rem)] font-light leading-[.92]">{project.title}</h1>
             </div>
           </div>
         </div>
         <div>
-          <p className="mb-5 text-xs uppercase tracking-[0.2em] text-[#ff6a00]">{isThreeD ? THREE_D_CATEGORY : "Website"}</p>
+          <p className="mb-5 text-xs uppercase tracking-[0.2em] text-[#ff6a00]">{isThreeD ? THREE_D_CATEGORY : project.mediaType === "pdf" ? "Diseño gráfico" : project.mediaType === "video" ? "Motion Graphic" : "Website"}</p>
           {project.description && <p className="text-xl leading-relaxed text-zinc-200">{project.description}</p>}
           {project.url && <a href={project.url} target="_blank" rel="noreferrer" className="vivo-button vivo-button-orange mt-8 inline-flex">Visitar sitio ↗</a>}
         </div>
@@ -60,7 +60,7 @@ export default function ProjectCaseView({ project, previous, next, onBack, onNav
         </section>
       )}
 
-      {project.videos?.slice(1).map((video) => (
+      {project.videos?.filter((video) => project.mediaType !== "video" || video.src !== project.mediaSrc).map((video) => (
         <section key={video.src} className="mt-12">
           <h3 className="mb-5 text-xl font-light">{video.title}</h3>
           <PortfolioVideo src={video.src} title={video.title} />
