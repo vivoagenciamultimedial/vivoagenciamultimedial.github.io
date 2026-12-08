@@ -40,7 +40,7 @@ export default function PortfolioCard({ id, kind, project, isHovered, isOnActive
       {kind === "threeD" && (
         <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" className="h-full w-full bg-white object-contain" />
       )}
-      {kind === "video" && project.thumbnail && (
+      {(kind === "video" || kind === "website") && project.thumbnail && (
         <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" width="700" height="570" className="h-full w-full bg-white object-cover" />
       )}
       {kind === "video" && !project.thumbnail && (
@@ -52,7 +52,7 @@ export default function PortfolioCard({ id, kind, project, isHovered, isOnActive
       {kind === "pdf" && (
         <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" width="700" height="570" className="h-full w-full bg-white object-cover" />
       )}
-      {kind === "website" && (
+      {kind === "website" && !project.thumbnail && (
         <div className={`${textCover} bg-[radial-gradient(circle_at_70%_20%,rgba(255,106,0,.9),transparent_34%),linear-gradient(135deg,#10131d,#050505_70%)]`}>
           <span className="text-[0.625rem] uppercase tracking-[0.18em] text-white/65">Website case</span>
           <span className="max-w-[90%] text-xl font-light leading-tight">{project.title}</span>
