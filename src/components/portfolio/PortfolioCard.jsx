@@ -38,10 +38,10 @@ export default function PortfolioCard({ id, kind, project, isHovered, isOnActive
       aria-label={ariaLabel}
     >
       {kind === "threeD" && (
-        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" className="h-full w-full bg-zinc-950 object-contain" />
+        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" className="h-full w-full bg-white object-contain" />
       )}
       {kind === "video" && project.thumbnail && (
-        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" width="700" height="570" className={`h-full w-full bg-white ${project.thumbnailFit === "contain" ? "object-contain" : "object-cover"}`} />
+        <img src={project.thumbnail} alt="" loading={imageLoading} decoding="async" width="700" height="570" className="h-full w-full bg-white object-cover" />
       )}
       {kind === "video" && !project.thumbnail && (
         <div className={`${textCover} bg-[radial-gradient(circle_at_72%_24%,rgba(255,106,0,.95),transparent_30%),linear-gradient(135deg,#111827,#050505_70%)]`}>
@@ -58,7 +58,7 @@ export default function PortfolioCard({ id, kind, project, isHovered, isOnActive
           <span className="max-w-[90%] text-xl font-light leading-tight">{project.title}</span>
         </div>
       )}
-      <span className={`pointer-events-none absolute inset-x-0 bottom-0 bg-black/65 px-3 py-2 text-left text-[0.625rem] uppercase tracking-[0.12em] text-white transition ${kind === "threeD" ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
+      <span className={`pointer-events-none absolute inset-x-0 bottom-0 px-3 py-2 text-left text-[0.625rem] uppercase tracking-[0.12em] transition ${kind === "threeD" ? "bg-white/90 text-zinc-900 opacity-100" : "bg-black/65 text-white opacity-0 group-hover:opacity-100"}`}>
         {project.title}
       </span>
     </motion.button>
