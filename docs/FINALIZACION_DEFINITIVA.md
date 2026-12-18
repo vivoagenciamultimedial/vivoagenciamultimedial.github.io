@@ -71,9 +71,9 @@ Portfolio público: categorías Todos/3D Production/Motion Graphic, segunda pág
 
 Las capturas JPEG reales están en la carpeta hermana evidencias-web-final: vivo-manifesto-publicado.jpg, vivo-demoreel-publicado.jpg, vivo-mobile-publicado.jpg, home-cta-publicado.jpg, portfolio-froot-loops-publicado.jpg y youtube-publicaciones.jpg. No se publican como recursos del sitio.
 
-### Única validación manual pendiente
+### Validación auditiva manual completada
 
-El entorno rechazó la captura de sonido del sistema porque el modelo no admite entrada de audio. Se comprobó existencia y decodificación completa de pistas, señal no silenciosa y reproducción del navegador sin mute; no se afirmó una escucha auditiva. Se solicitó al usuario confirmar cómo se escuchan ambos videos y la detención del audio al cambiar. Hasta recibir esa confirmación no se marca el checklist al 100%.
+El entorno rechazó la captura de sonido del sistema porque el modelo no admite entrada de audio. Se comprobó existencia y decodificación completa de pistas, señal no silenciosa y reproducción del navegador sin mute; no se afirmó una escucha auditiva. Se solicitó al usuario confirmar cómo se escuchan ambos videos y la detención del audio al cambiar. El usuario confirmó expresamente: «Sí, ambos se escuchan y el sonido se detiene al cambiar». Esta validación auditiva fue realizada por el usuario sobre la web publicada.
 
 ## Checklist actualizado
 
@@ -86,7 +86,7 @@ El entorno rechazó la captura de sonido del sistema porque el modelo no admite 
 - [x] Integración del Demoreel definitivo con pista de audio.
 - [x] Actualización del Manifesto definitivo con pista de audio.
 - [x] Selector audiovisual, Play, transición y pausa del anterior.
-- [ ] Confirmación auditiva manual de ambos videos y del corte de sonido al cambiar (pruebas técnicas de audio realizadas).
+- [x] Confirmación auditiva de ambos videos y del corte de sonido al cambiar: comprobada por el usuario en la web publicada.
 
 ### YouTube
 - [x] McDonald's publicado.
@@ -124,4 +124,5 @@ El entorno rechazó la captura de sonido del sistema porque el modelo no admite 
 - [x] Verificación de la web pública y coincidencia del bundle.
 - [x] Informe con enlaces, archivos, capturas y limitaciones.
 
-**Estado: implementación solicitada 100%; checklist verificado 36 de 37 (97.3 %). Pendiente únicamente la confirmación auditiva manual.**
+**Estado: implementación solicitada 100%; checklist verificado 37 de 37 (100%). La validación auditiva manual fue confirmada por el usuario.**
+
