@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -28,6 +29,24 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: dist
+      - name: Wait for Pages artifact metadata
+        env:
+          VIVO_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}/artifacts`;
+          for (let attempt = 0; attempt < 20; attempt++) {
+            const response = await fetch(url, { headers: { Authorization: `Bearer ${process.env.VIVO_ACTIONS_TOKEN}`, 'User-Agent': 'VIVO-Pages' } });
+            if (!response.ok) throw new Error(`Artifact metadata HTTP ${response.status}`);
+            const data = await response.json();
+            if (data.artifacts?.some(a => a.name === 'github-pages' && !a.expired)) {
+              console.log('Pages artifact metadata available.');
+              process.exit(0);
+            }
+            await new Promise(resolve => setTimeout(resolve, 3000));
+          }
+          throw new Error('Pages artifact metadata did not become available.');
+          NODE
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
