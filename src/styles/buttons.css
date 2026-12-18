@@ -34,6 +34,14 @@
 .vivo-button-blue { --button-color: #59beec; }
 .vivo-button-orange { --button-color: #ff6a00; }
 
+.vivo-button-mono {
+  --button-color: #000;
+  outline: 1px solid white;
+  outline-offset: 4px;
+  width: 11.875rem;
+}
+.vivo-button-mono[aria-pressed="true"] { --button-color: #fff; color: #000; }
+
 /* Mobile (≤ 640px) */
 @media (max-width: 40em) {
   .vivo-button { min-width: 9.375rem; }

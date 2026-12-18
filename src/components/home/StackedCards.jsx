@@ -1,8 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { EASE_OUT_EXPO } from "../../lib/visualConstants.js";
+import { graphicProjects, threeDProjects, videoProjects } from "../../data/portfolio.js";
 
-const CARD_FILL = "h-full w-full bg-[radial-gradient(circle_at_45%_35%,#ff6b2a,transparent_18%),radial-gradient(circle_at_60%_60%,#1c54ff,transparent_22%),linear-gradient(135deg,#111,#2f254c_42%,#050505)]";
+const projects = [videoProjects["motion-hotwheels"], graphicProjects["graphic-minu"], threeDProjects["3d-trono"], graphicProjects["graphic-cams"]];
+const thumbnail = (project) => <img src={project.thumbnail} alt={project.title} loading="lazy" decoding="async" className="h-full w-full object-contain" />;
 
 // Cartas que se abren en abanico al entrar en pantalla (bloque "De sentirlo a hacerlo real").
 const FAN = [
@@ -17,7 +19,7 @@ export default function StackedCards({ scrollRef }) {
   return (
     <div className="relative h-64 w-64 md:h-72 md:w-72">
       <div className="absolute inset-0 z-10 overflow-hidden bg-zinc-900 shadow-2xl">
-        <div className={`${CARD_FILL} opacity-95`} />
+        {thumbnail(projects[0])}
       </div>
 
       {FAN.map((card, index) => (
@@ -30,7 +32,7 @@ export default function StackedCards({ scrollRef }) {
           transition={{ delay: card.delay, duration: 0.55, ease: EASE_OUT_EXPO }}
           style={{ zIndex: card.z }}
         >
-          <div className={CARD_FILL} />
+          {thumbnail(projects[index + 1])}
         </motion.div>
       ))}
     </div>

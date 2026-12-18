@@ -1,7 +1,16 @@
-import React from "react";
-import { manifestoVideo } from "../data/site.js";
+import React, { useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { manifestoVideo, demoreelVideo } from "../data/site.js";
 
 export default function AboutPage() {
+  const [selected, setSelected] = useState("manifesto");
+  const videoRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const selectVideo = (next) => {
+    if (next === selected) return;
+    videoRef.current?.pause();
+    setSelected(next);
+  };
   return (
     // 2.75rem = alto de la barra de navegación.
     <div className="grid min-h-[calc(100vh-2.75rem)] grid-cols-1 md:grid-cols-2">
@@ -17,11 +26,23 @@ export default function AboutPage() {
             Historias que se mueven.<br />
             Ideas que se convierten en imagen, sonido y acción.
           </p>
+          <div className="mt-12 flex flex-wrap gap-5" role="group" aria-label="Elegir video de VIVO">
+            {[["demoreel", "DEMOREEL"], ["manifesto", "MANIFESTO"]].map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={selected === id} onClick={() => selectVideo(id)}
+                className="vivo-button vivo-button-mono px-6 py-3 text-[0.6875rem] uppercase">
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="group relative min-h-[26.25rem] overflow-hidden bg-zinc-950 text-white md:min-h-0">
-        <video src={manifestoVideo} controls preload="metadata" playsInline className="h-full min-h-[26.25rem] w-full object-cover" aria-label="Manifiesto de VIVO" />
+        <motion.video key={selected} ref={videoRef} src={selected === "manifesto" ? manifestoVideo : demoreelVideo}
+          poster={selected === "manifesto" ? "/videos/web/manifesto-final-cover.webp" : "/videos/web/demoreel-vivo-cover.webp"}
+          initial={{ opacity: reduceMotion ? 1 : 0.35 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}
+          controls preload="metadata" playsInline className="h-full min-h-[26.25rem] w-full object-contain"
+          aria-label={selected === "manifesto" ? "Manifiesto de VIVO" : "Demoreel de VIVO"} />
       </div>
     </div>
   );

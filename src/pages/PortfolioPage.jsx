@@ -111,7 +111,14 @@ export default function PortfolioPage() {
 
   // --- Vista de detalle: video o PDF ---
   if (activeProjectCase) {
-    return <ProjectCaseView project={activeProjectCase} previous={activeProjectCase} next={activeProjectCase} onBack={() => setActiveProjectCase(null)} onNavigate={setActiveProjectCase} />;
+    const caseIds = activeProjects.filter((id) => ["video", "pdf"].includes(resolveProject(id).kind));
+    const index = caseIds.indexOf(activeProjectCase.id);
+    const adjacent = (offset) => {
+      const id = caseIds[wrapIndex(index + offset, caseIds.length)];
+      const { kind, project } = resolveProject(id);
+      return genericCase(id, { ...project, mediaType: kind, mediaSrc: project.src });
+    };
+    return <ProjectCaseView project={activeProjectCase} previous={adjacent(-1)} next={adjacent(1)} onBack={() => setActiveProjectCase(null)} onNavigate={setActiveProjectCase} />;
   }
 
   // --- Grilla / carrusel ---

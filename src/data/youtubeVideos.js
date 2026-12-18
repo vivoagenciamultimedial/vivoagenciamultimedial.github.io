@@ -11,19 +11,12 @@ export const youtubeVideos = {
   "/videos/motion-xbox-gamepass.mp4": "Y2ZqawSmy2Q",
   "/videos/motion-ba-massa.mp4": "kUnQzSAw2nM",
   "/videos/motion-intro-zoom.mp4": "jMuLBhoYCoc",
-  "/videos/motion-mcdonalds.mp4": "",
-  "/videos/motion-minuba.mp4": "",
-  "/videos/motion-modulo-0.mp4": "",
-  "/videos/motion-froot-loops.mp4": "",
-  "/videos/motion-nike.mp4": ""
+  "/videos/motion-mcdonalds.mp4": "3VxUIe6PaAQ",
+  "/videos/motion-minuba.mp4": "xUEf27fAVv8",
+  "/videos/motion-modulo-0.mp4": "vNxx3nDES6w",
+  "/videos/motion-froot-loops.mp4": "VKMpnE_eN5s",
+  "/videos/motion-nike.mp4": "g5yoTsupW6Q",
+  "/videos/motion-froot-loops-2.mp4": "h-aNPUa3lkU"
 };
 
-// Publication with these five videos pending was explicitly authorized.
-export const pendingYoutubeVideos = [
-  "/videos/motion-mcdonalds.mp4",
-  "/videos/motion-minuba.mp4",
-  "/videos/motion-modulo-0.mp4",
-  "/videos/motion-froot-loops.mp4",
-  "/videos/motion-nike.mp4"
-];
-
+export const pendingYoutubeVideos = [];

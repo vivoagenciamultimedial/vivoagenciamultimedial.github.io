@@ -7,7 +7,8 @@ export const backgroundVideos = [
   "/videos/web/piloto-final.mp4?v=20261203",
 ];
 
-export const manifestoVideo = "/videos/web/manifesto.mp4?v=20261203";
+export const manifestoVideo = "/videos/web/manifesto-final.mp4";
+export const demoreelVideo = "/videos/web/demoreel-vivo.mp4";
 
 export const contact = {
   email: "vivomultimedia@gmail.com",

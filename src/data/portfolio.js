@@ -57,7 +57,7 @@ export const videoProjects = {
   "motion-mcdonalds": { title: "McDonald's", src: "/videos/motion-mcdonalds.mp4", thumbnail: "/portfolio/thumbs/motion-mcdonalds-9ed57c8df4.webp" },
   "motion-minuba": { title: "Minuba", src: "/videos/motion-minuba.mp4", thumbnail: "/portfolio/thumbs/motion-minuba-19be6cb969.webp" },
   "motion-modulo-0": { title: "Módulo 0", src: "/videos/motion-modulo-0.mp4", thumbnail: "/portfolio/thumbs/motion-modulo-0-1b85686eb1.webp" },
-  "motion-froot-loops": { title: "Froot Loops", src: "/videos/motion-froot-loops.mp4", thumbnail: "/portfolio/thumbs/motion-froot-loops-a7980c6652.webp" },
+  "motion-froot-loops": { title: "Froot Loops", src: "/videos/motion-froot-loops.mp4", thumbnail: "/portfolio/thumbs/motion-froot-loops-a7980c6652.webp", videos: [{ title: "Froot Loops · Pieza 1", src: "/videos/motion-froot-loops.mp4" }, { title: "Froot Loops · Pieza 2", src: "/videos/motion-froot-loops-2.mp4" }] },
   "motion-nike": { title: "Nike", src: "/videos/motion-nike.mp4", thumbnail: "/portfolio/thumbs/motion-nike-963f1823c0.webp" },
 };
 
